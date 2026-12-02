@@ -1,0 +1,10 @@
+{
+  "name": "小小國語字典",
+  "short_name": "國語字典",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff6fb",
+  "theme_color": "#ffb3d6",
+  "icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}

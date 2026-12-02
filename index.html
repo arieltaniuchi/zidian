@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="國語字典">
+<meta name="theme-color" content="#ffb3d6">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>小小國語字典</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ffb3d6;--pink2:#ff8cc0;--deep:#d43d82;--blue:#bfe3ff;--blue2:#5aa9e6;--ink:#4a3a48;--soft:#8a7487;--bg:#fff6fb;--card:#ffffff;--line:#ffd6e8;--yellow:#ffd84d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 "LXGW WenKai TC","PingFang TC","Heiti TC","Microsoft JhengHei",sans-serif;overflow-x:clip;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{background:linear-gradient(160deg,var(--pink) 0%,#ffc9e2 55%,var(--blue) 100%);padding:22px 0 26px;border-radius:0 0 32px 32px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-40px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.35)}
+h1{margin:0 0 4px;font-size:clamp(30px,6vw,42px);line-height:1.1;color:#fff;text-shadow:0 2px 0 var(--deep);display:flex;align-items:center;gap:10px;position:relative;z-index:1}
+h1 svg{width:36px;height:36px;flex:none}
+.hello{margin:0 0 16px;color:#7a3b5e;font-size:17px;position:relative;z-index:1}
+form{display:flex;gap:10px;position:relative;z-index:1}
+#q{flex:1;height:62px;border:3px solid #fff;border-radius:20px;padding:0 20px;font-size:24px;background:#fff;box-shadow:0 4px 0 rgba(212,61,130,.25);outline:none}
+#q:focus{border-color:var(--deep)}
+.go{height:62px;padding:0 22px;border:0;border-radius:20px;background:var(--deep);color:#fff;font-size:22px;font-weight:700;box-shadow:0 4px 0 #a52a63;cursor:pointer}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #a52a63}
+.tabs{display:flex;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
+.tab{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:#fff;font-size:17px;cursor:pointer}
+.tab.on{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.list{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 4px;min-height:50px}
+.list button{min-width:56px;min-height:52px;padding:4px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:24px;cursor:pointer}
+.list button:active{background:var(--pink)}
+.list .empty{color:var(--soft);font-size:16px;align-self:center}
+main{padding:12px 0 40px}
+.card{background:var(--card);border-radius:28px;padding:22px;box-shadow:0 6px 0 var(--line);border:2px solid var(--line);margin-top:14px}
+.top{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.chars{display:flex;flex-wrap:wrap;gap:8px}
+.cell{display:flex;gap:3px}
+.box{width:clamp(84px,18vw,120px);aspect-ratio:1;border:3px solid var(--pink2);border-radius:10px;display:grid;place-items:center;
+background:linear-gradient(90deg,transparent calc(50% - 1px),#ffd0e4 calc(50% - 1px),#ffd0e4 calc(50% + 1px),transparent calc(50% + 1px)),
+linear-gradient(0deg,transparent calc(50% - 1px),#ffd0e4 calc(50% - 1px),#ffd0e4 calc(50% + 1px),transparent calc(50% + 1px)),#fff}
+.box b{font-size:clamp(62px,13vw,90px);line-height:1;font-weight:400}
+.zy{writing-mode:vertical-rl;color:var(--blue2);font-size:clamp(17px,3vw,22px);font-weight:700;display:flex;align-items:center;letter-spacing:.05em}
+.info{flex:1;min-width:200px}
+.info .w{font-size:clamp(30px,6vw,42px);font-weight:700;line-height:1.2;margin:0 0 6px;color:var(--deep)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tag{background:#fff0f7;border-radius:12px;padding:4px 12px;font-size:16px}
+.tag.b{background:#eaf5ff;color:#2c6ea3}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:50px;padding:0 18px;border-radius:16px;border:0;font-size:18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-weight:700}
+.btn svg{width:22px;height:22px}
+.say{background:var(--blue2);color:#fff;box-shadow:0 4px 0 #3b84bd}
+.fav{background:#fff3c4;color:#8a6500;box-shadow:0 4px 0 #f2d36b}
+.fav.on{background:var(--yellow)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.rd{margin-top:22px}
+.rd h3{margin:0 0 8px;font-size:22px;color:var(--blue2)}
+.rd h3 small{color:var(--soft);font-size:16px;margin-left:8px;font-family:Georgia,serif;font-style:italic;font-weight:400}
+ol{margin:0;padding-left:1.5em}
+li{margin:0 0 14px;padding-left:4px}
+.pos{display:inline-block;background:var(--pink);color:#7a2550;border-radius:8px;padding:0 8px;font-size:15px;margin-right:6px;vertical-align:2px}
+.ex{display:block;margin-top:4px;color:#3d7a52;font-size:17px;background:#effaf2;border-radius:10px;padding:4px 10px}
+.syn{display:block;margin-top:4px;font-size:16px;color:var(--soft)}
+.syn button{border:0;background:#f4f0ff;color:#6b4fb0;border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0;font-size:17px;cursor:pointer;min-height:34px}
+details{margin-top:4px;font-size:15px;color:var(--soft)}
+summary{cursor:pointer;min-height:32px}
+.more{margin-top:4px;border:2px dashed var(--line);background:#fff;border-radius:14px;min-height:46px;padding:0 16px;cursor:pointer;font-size:17px;color:var(--deep)}
+.state{text-align:center;padding:36px 10px;color:var(--soft)}
+.state .big{display:block;font-size:72px;line-height:1.1;color:var(--pink2);animation:bounce 1s ease-in-out infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.state .big{animation:none}}
+.src{margin-top:18px;font-size:14px;color:var(--soft)}
+.src a{color:var(--blue2)}
+.daily{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.daily b{font-size:56px;line-height:1;color:var(--deep);cursor:pointer;background:#fff0f7;border-radius:18px;padding:8px 16px;border:0;font-family:inherit;font-weight:400}
+h2{font-size:20px;margin:0 0 6px;color:var(--deep)}
+@media(max-width:520px){form{flex-direction:column}.go{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1><svg viewBox="0 0 24 24"><path fill="#ffd84d" stroke="#f2b705" stroke-width="1" d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.3l-5.8 3 1.1-6.4L2.6 9.3l6.5-.9z"/></svg>小小國語字典</h1>
+  <p class="hello">不會的字，打進來查查看！</p>
+  <form id="f" autocomplete="off">
+    <input id="q" type="search" maxlength="10" placeholder="打一個字或詞語" aria-label="要查的字或詞語" enterkeyhint="search" autocapitalize="off" spellcheck="false">
+    <button class="go" type="submit">查一查</button>
+  </form>
+</div></header>
+
+<main><div class="wrap">
+  <div class="tabs" role="tablist">
+    <button class="tab on" type="button" data-tab="his">最近查過</button>
+    <button class="tab" type="button" data-tab="fav">我的星星字</button>
+  </div>
+  <div class="list" id="list"></div>
+  <div id="out"></div>
+</div></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let his=store.get('zd.his',[]),fav=store.get('zd.fav',[]),tab='his',cur=null,busy=false;
+const mem={};
+
+const DAILY=['學','愛','春','花','鳥','書','海','明','笑','雲','友','光','家','山','雨','星','樹','夢','風','歌','魚','飛','看','聽','想','心','走','美','畫','玩'];
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.3l-5.8 3 1.1-6.4L2.6 9.3l6.5-.9z"/></svg>';
+const SPEAK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg>';
+
+function lists(){
+  const a=tab==='his'?his:fav;
+  $('#list').innerHTML=a.length?a.map(w=>`<button type="button" data-w="${esc(w)}">${esc(w)}</button>`).join(''):
+    `<span class="empty">${tab==='his'?'還沒有查過的字喔！':'按「收藏」就會把字放進這裡。'}</span>`;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.tab===tab));
+}
+
+function home(){
+  const d=DAILY[Math.floor(Date.now()/864e5)%DAILY.length];
+  $('#out').innerHTML=`<div class="card"><h2>今天的字</h2><div class="daily"><button class="daily-b" type="button" data-w="${d}" style="border:0;background:none;padding:0"><b>${d}</b></button><span>點一下這個字，看看它的注音和意思！</span></div></div>`;
+}
+
+const clean=s=>String(s||'').replace(/（[^）]*）/g,'').trim();
+const asList=v=>Array.isArray(v)?v:String(v||'').split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
+
+function render(d){
+  cur=d;
+  const w=d.title;
+  const chars=[...w];
+  const h0=(d.heteronyms||[])[0]||{};
+  const syl=clean(h0.bopomofo).split(/\s+/).filter(Boolean);
+  const per=syl.length===chars.length;
+  const boxes=chars.map((c,i)=>`<div class="cell"><div class="box"><b>${esc(c)}</b></div>${per?`<span class="zy">${esc(syl[i])}</span>`:''}</div>`).join('');
+  const tags=[];
+  if(chars.length===1&&d.radical)tags.push(`<span class="tag">部首：${esc(d.radical)}</span>`);
+  if(chars.length===1&&d.stroke_count)tags.push(`<span class="tag">筆畫：${esc(d.stroke_count)} 畫</span>`);
+  (d.heteronyms||[]).forEach(h=>{if(h.bopomofo)tags.push(`<span class="tag b">${esc(h.bopomofo)}${h.pinyin?`　${esc(h.pinyin)}`:''}</span>`)});
+  const multi=(d.heteronyms||[]).length>1;
+  const rds=(d.heteronyms||[]).map((h,hi)=>{
+    const defs=h.definitions||[];
+    const item=x=>{
+      const ex=asList(x.example).map(e=>`<span class="ex">${esc(e)}</span>`).join('');
+      const syn=asList(x.synonyms),ant=asList(x.antonyms);
+      const sa=(syn.length?`<span class="syn">相似：${syn.map(s=>`<button type="button" data-w="${esc(s)}">${esc(s)}</button>`).join('')}</span>`:'')+
+               (ant.length?`<span class="syn">相反：${ant.map(s=>`<button type="button" data-w="${esc(s)}">${esc(s)}</button>`).join('')}</span>`:'');
+      const qt=asList(x.quote).length?`<details><summary>古書裡的例子</summary>${asList(x.quote).map(q=>`<div>${esc(q)}</div>`).join('')}</details>`:'';
+      return `<li>${x.type?`<span class="pos">${esc(x.type)}</span>`:''}${esc(x.def)}${ex}${sa}${qt}</li>`;
+    };
+    const first=defs.slice(0,4).map(item).join(''),rest=defs.slice(4).map(item).join('');
+    return `<section class="rd">${multi?`<h3>${hi+1}. ${esc(h.bopomofo)}<small>${esc(h.pinyin||'')}</small></h3>`:'<h3>意思</h3>'}
+      <ol>${first}</ol>${rest?`<ol start="5" hidden data-rest>${rest}</ol>`:''}${rest?`<button class="more" type="button" data-more>再看 ${defs.length-4} 個意思</button>`:''}</section>`;
+  }).join('');
+  const on=fav.includes(w);
+  $('#out').innerHTML=`<div class="card">
+    <div class="top"><div class="chars">${boxes}</div>
+      <div class="info"><p class="w">${esc(w)}</p><div class="tags">${tags.join('')}</div>
+        <div class="acts">
+          <button class="btn say" type="button" id="say">${SPEAK}唸給我聽</button>
+          <button class="btn fav ${on?'on':''}" type="button" id="star">${STAR}${on?'已收藏':'收藏'}</button>
+        </div></div></div>
+    ${rds}
+    <p class="src">資料來源：教育部《重編國語辭典修訂本》，透過 <a href="https://www.moedict.tw/${encodeURIComponent(w)}" target="_blank" rel="noopener">萌典</a> 查詢。</p>
+  </div>`;
+}
+
+function msg(big,text){$('#out').innerHTML=`<div class="card state"><span class="big">${esc(big)}</span>${esc(text)}</div>`}
+
+async function lookup(raw){
+  const w=String(raw||'').trim().replace(/\s+/g,'');
+  if(!w||busy)return;
+  $('#q').value=w;$('#q').blur();
+  if(mem[w]){done(w,mem[w]);return}
+  busy=true;msg([...w][0],'翻字典中，等一下喔…');
+  try{
+    const r=await fetch('https://www.moedict.tw/uni/'+encodeURIComponent(w)+'.json');
+    if(r.status===404){msg('？',`字典裡找不到「${w}」，檢查看看有沒有打錯字，或是只打一個字試試看。`);return}
+    if(!r.ok)throw new Error(r.status);
+    const d=await r.json();
+    if(!d||!d.heteronyms){msg('？',`字典裡找不到「${w}」。`);return}
+    d.title=d.title||w;mem[w]=d;done(w,d);
+  }catch(e){msg('！','網路好像有點問題，等一下再按一次「查一查」。')}
+  finally{busy=false}
+}
+function done(w,d){
+  his=[w,...his.filter(x=>x!==w)].slice(0,24);store.set('zd.his',his);lists();render(d);
+  window.scrollTo({top:$('#out').getBoundingClientRect().top+scrollY-12,behavior:'smooth'});
+}
+
+function speak(text){
+  try{
+    const s=window.speechSynthesis;if(!s)return;
+    s.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.lang='zh-TW';u.rate=.8;
+    const v=s.getVoices().find(v=>/zh[-_]TW/i.test(v.lang))||s.getVoices().find(v=>/^zh/i.test(v.lang));
+    if(v)u.voice=v;
+    s.speak(u);
+  }catch(e){}
+}
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+
+$('#f').addEventListener('submit',e=>{e.preventDefault();lookup($('#q').value)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.w){lookup(b.dataset.w);return}
+  if(b.dataset.tab){tab=b.dataset.tab;lists();return}
+  if(b.hasAttribute('data-more')){const r=b.previousElementSibling;if(r&&r.hasAttribute('data-rest'))r.hidden=false;b.remove();return}
+  if(b.id==='say'&&cur){speak(cur.title);return}
+  if(b.id==='star'&&cur){const w=cur.title;fav=fav.includes(w)?fav.filter(x=>x!==w):[w,...fav].slice(0,60);store.set('zd.fav',fav);render(cur);lists()}
+});
+
+lists();home();
+}
+</script>
+</body>
+</html>
